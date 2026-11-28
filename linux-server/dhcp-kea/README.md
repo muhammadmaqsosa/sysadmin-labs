@@ -10,7 +10,7 @@ Basis: official Ubuntu Server documentation (Ubuntu 23.04 and later, Kea 2.4 on 
 ISC has discontinued ISC DHCP. Ubuntu now ships Kea as the supported DHCP server (24.04 release notes). Old tutorials with `isc-dhcp-server` and `dhcpd.conf` still work on older releases but are end of life upstream. To convert an old config, Ubuntu ships the `keama` package.
 
 ## Requirements
-- Ubuntu Server 24.04 LTS or newer, with a static IP on the LAN interface (example: `192.168.1.254/24` on `eth1`).
+- Ubuntu Server 24.04 LTS or newer, with a static IP on the LAN interface (example: `192.168.0.1/24` on `eth1`).
 - No other DHCP server on that LAN.
 
 ## Steps
@@ -30,15 +30,15 @@ ISC has discontinued ISC DHCP. Ubuntu now ships Kea as the supported DHCP server
      "max-valid-lifetime": 7200,
      "subnet4": [{
        "id": 1,
-       "subnet": "192.168.1.0/24",
-       "pools": [{ "pool": "192.168.1.150 - 192.168.1.200" }],
+       "subnet": "192.168.0.0/24",
+       "pools": [{ "pool": "192.168.0.150 - 192.168.0.200" }],
        "option-data": [
-         { "name": "routers", "data": "192.168.1.254" },
-         { "name": "domain-name-servers", "data": "192.168.1.1, 192.168.1.2" },
+         { "name": "routers", "data": "192.168.0.1" },
+         { "name": "domain-name-servers", "data": "1.1.1.1, 9.9.9.9" },
          { "name": "domain-name", "data": "lab.example" }
        ],
        "reservations": [
-         { "hw-address": "aa:bb:cc:dd:ee:ff", "ip-address": "192.168.1.20" }
+         { "hw-address": "aa:bb:cc:dd:ee:ff", "ip-address": "192.168.0.20" }
        ]
      }]
    }

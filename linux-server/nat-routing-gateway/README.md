@@ -11,7 +11,7 @@ Status: written from the official documentation, not yet reproduced step by step
 - `eth1`: LAN, `192.168.0.1/24`. LAN clients use `192.168.0.1` as gateway (hand it out with the [DHCP guide](../dhcp-kea/README.md)).
 
 ## 1. Static IP on the LAN side (Netplan)
-`/etc/netplan/60-lan.yaml`:
+File `/etc/netplan/60-lan.yaml` (Netplan files are YAML and must end in `.yaml` and use `600` permissions, per https://github.com/canonical/netplan/blob/main/doc/reference.md; Ubuntu's own examples use `/etc/netplan/99_config.yaml`, see https://documentation.ubuntu.com/server/explanation/networking/configuring-networks/):
 ```yaml
 network:
   version: 2
@@ -23,7 +23,7 @@ network:
 sudo chmod 600 /etc/netplan/60-lan.yaml
 sudo netplan try
 ```
-`eth0` and `eth1` are examples. Check real names with `ip -br link`.
+`eth0` and `eth1` are examples. Apply with `sudo netplan try` (rolls back unless you confirm, https://netplan.readthedocs.io/en/stable/netplan-try/) and use `sudo netplan apply` once confirmed. Check real names with `ip -br link`.
 
 ## 2. Enable forwarding
 ```bash
